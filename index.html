@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+    <div class="form-section">
+        <h2>Create Post</h2>
+        <input type="text" id="postTitle" placeholder="Post Title" required>
+        <textarea id="postContent" rows="4" placeholder="Write your post here..." required></textarea>
+    
+        <label for="postColor">Select Background Color:</label>
+        <input type="color" id="postColor" value="#f1f1f1">
+
+        <button onclick="createPost()">Post</button>
+    </div>
+
+    <div class="posts-section" id="postsList">
+    </div>
+</div>
+
+<script src="java.js"></script>
+</body>
+</html>
+
+
