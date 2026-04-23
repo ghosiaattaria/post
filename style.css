@@ -1,66 +1,157 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    margin: 20px;
-    background-image: url();
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
 }
 
 .main-container {
     display: flex;
-    gap: 25px;
-    align-items: flex-start;
+    flex-direction: row;
+    gap: 30px;
     width: 100%;
+    max-width: 1200px;
 }
 
+/* Form Styling - Glassmorphism effect */
 .form-section {
     flex: 1;
-    max-width: 300px;
-    padding: 20px;
-    background-color: #b2e5f5;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    min-width: 320px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    height: fit-content;
+    position: sticky;
+    top: 20px;
 }
 
+.form-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 600;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #15dfd5;
+    box-shadow: 0 0 5px rgba(21, 223, 213, 0.3);
+}
+
+.color-picker-wrapper {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+input[type="color"] {
+    border: none;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    background: none;
+    vertical-align: middle;
+    margin-left: 10px;
+}
+
+.post-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #15dfd5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.post-btn:hover {
+    background-color: #12c2ba;
+    transform: translateY(-2px);
+}
+
+/* Post Cards Styling */
 .posts-section {
     flex: 2;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
-}
-
-input[type="text"], textarea, input[type="color"] {
-    width: 98%;
-    padding: 10px;
-    margin: 10px 0;
-    font-size: 16px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-}
-
-button {
-    padding: 10px 20px;
-    border: 1 black solid;
-    background-color: #15dfd5;
-    color: white;
-
-    border-radius: 5px;
-    cursor: pointer;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
 }
 
 .post {
-    padding: 15px;
-    border-radius: 5px;
-    border: 1px solid #ddd;
-    background-color: #f1f1f1;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+    border: 1px solid rgba(0,0,0,0.05);
 }
 
-.post .actions {
-    margin-top: 10px;
+.post:hover {
+    transform: scale(1.02);
 }
 
-.post button {
-    margin-right: 10px;
+.post h4 {
+    margin-bottom: 10px;
+    color: #222;
+    font-size: 1.2rem;
 }
 
-button.delete {
-    background-color: #f31d0e;
+.post p {
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.actions button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.edit-btn { background-color: #eee; color: #333; }
+.delete-btn { background-color: #ff4d4d; color: white; }
+
+.edit-btn:hover { background-color: #ddd; }
+.delete-btn:hover { background-color: #e60000; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+    .form-section {
+        position: static;
+        width: 100%;
+    }
 }
